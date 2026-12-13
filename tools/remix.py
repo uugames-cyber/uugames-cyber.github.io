@@ -36,7 +36,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VDIR = os.path.join(ROOT, "v")
 FONTS = os.path.join(ROOT, "tools", "fonts")
-LANGS = ["en", "es", "pt", "id", "ru", "ar"]
+LANGS = ["en", "es", "pt", "id", "ru", "ar", "tr"]
 HOURS = {"pt": "03:00", "es": "04:00", "id": "14:00", "ru": "18:00", "en": "19:00", "tr": "20:00", "ar": "21:00"}
 BASE_URL = "https://uugames-cyber.github.io/v/"
 
@@ -71,7 +71,7 @@ def font(lang, size):
         except Exception:
             pass
         return f
-    if lang == "ru":
+    if lang in ("ru", "tr"):  # Lilita One has no İ/Ş/Ğ
         f = ImageFont.truetype(os.path.join(FONTS, "Rubik.ttf"), size)
         try:
             f.set_variation_by_axes([900])
@@ -79,6 +79,14 @@ def font(lang, size):
             pass
         return f
     return ImageFont.truetype(os.path.join(FONTS, "LilitaOne-Regular.ttf"), size)
+
+
+def up(text, lang):
+    if lang == "ar":
+        return text
+    if lang == "tr":
+        text = text.replace("i", "İ").replace("ı", "I")
+    return text.upper()
 
 
 def wrap(draw, text, f, maxw):
@@ -115,23 +123,35 @@ def banner_png(path, lang, top, main, hook):
     d.rounded_rectangle([0, 0, W - 1, H - 1], radius=26, fill=GOLD)
     d.rounded_rectangle([7, 7, W - 8, H - 8], radius=22, fill=PURPLE)
     maxw = W - 80
-    blocks = []
-    if top:
-        ft, lt = fit(d, top.upper() if lang != "ar" else top, lang, 66 if hook else 54, maxw, 1)
-        blocks.append((ft, lt, WHITE, 3))
-    fm, lm = fit(d, main.upper() if lang != "ar" else main, lang, 128 if hook else 106, maxw, 2 if hook else 2)
-    blocks.append((fm, lm, YELLOW, 6))
-    heights = []
-    for f, lines, _, _ in blocks:
-        asc, desc = f.getmetrics()
-        heights.append((asc + desc) * len(lines) * (0.92 if lang != "ar" else 0.8))
     gap = 6
-    total = sum(heights) + gap * (len(blocks) - 1)
+    msize = 128 if hook else 106
+    while True:
+        blocks = []
+        if top:
+            ft, lt = fit(d, up(top, lang), lang, 66 if hook else 54, maxw, 1)
+            blocks.append((ft, lt, WHITE, 3))
+        fm, lm = fit(d, up(main, lang), lang, msize, maxw, 2)
+        blocks.append((fm, lm, YELLOW, 6))
+        # line step: font metrics (compressed), but never smaller than the real ink
+        # height, so 2-line mains + top line stay inside the card (Cairo/ar is tall)
+        steps = []
+        for f, lines, _, sw in blocks:
+            asc, desc = f.getmetrics()
+            step = (asc + desc) * (0.92 if lang != "ar" else 0.8)
+            for l in lines:
+                bb = d.textbbox((0, 0), l, font=f, anchor="mm", stroke_width=sw)
+                step = max(step, (bb[3] - bb[1]) + 4)
+            steps.append(step)
+        total = sum(s * len(b[1]) for s, b in zip(steps, blocks)) + gap * (len(blocks) - 1)
+        if total <= H - 30 or msize <= 40:
+            break
+        msize -= 6
     y = (H - total) / 2
-    for (f, lines, col, sw), h in zip(blocks, heights):
-        lh = h / len(lines)
+    for (f, lines, col, sw), lh in zip(blocks, steps):
         for l in lines:
-            d.text((W / 2, y + lh / 2), l, font=f, fill=col, anchor="mm",
+            bb = d.textbbox((0, 0), l, font=f, anchor="mm", stroke_width=sw)
+            cy = y + lh / 2 - (bb[1] + bb[3]) / 2  # centre the ink, not the em box
+            d.text((W / 2, cy), l, font=f, fill=col, anchor="mm",
                    stroke_width=sw, stroke_fill=OUTLINE)
             y += lh
         y += gap

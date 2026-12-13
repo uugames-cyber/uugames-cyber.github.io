@@ -40,3 +40,14 @@ localized end card from `A_pov_<lang>.mp4` (2.8 s, "YOUR TURN! / PLAY FREE on Go
 - Captions: follow the style of existing queue.json items for that language (hook line,
   "free on Google Play · link in bio" line, local hashtags; TikTok version is one line).
 - Pick ideas not listed in `tools/concepts_used.json`, and add the new ones there.
+
+## Turkish (tr)
+`tr` is rendered too (Rubik font, Turkish-aware uppercase i->İ). Turkish is the account's home
+audience and by far the best performer, so every new concept must include `tr`.
+
+## What the numbers say (Buffer metrics, 30 Nov - 13 Dec 2026)
+- Turkish posts got 5-10x the views of other languages on Instagram (A_pov_tr 1.1k, E_meme_tr 970).
+- Average watch time is only 4-5 s of 15 s -> keep new ads ~7 s of gameplay + end card (~10 s).
+- Best concepts: POV / relatable humor (A_pov, E_meme), birds (G_birds), satisfying (D).
+  Weakest: daily wheel / rewards (H_rewards, ~20 views, <2.5 s watched) - don't repeat that angle.
+- The one native-feeling, personal post got 21 shares: shareable/tag-a-friend angles beat feature lists.
