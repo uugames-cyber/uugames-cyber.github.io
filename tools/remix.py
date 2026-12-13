@@ -238,6 +238,9 @@ def main():
         if a.only and c["id"] != a.only:
             continue
         for lang in langs:
+            if lang not in c["texts"]:
+                print(f"skip {c['id']}_{lang}: no texts in spec", flush=True)
+                continue
             with tempfile.TemporaryDirectory() as tmp:
                 path = build(c, lang, tmp)
             t = c["texts"][lang]
