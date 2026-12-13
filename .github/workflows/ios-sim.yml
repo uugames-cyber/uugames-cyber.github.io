@@ -1,0 +1,56 @@
+name: iOS simulator test
+on:
+  push:
+    branches: [ios-test]
+    paths: ["ios_build/**", ".github/workflows/**", "trigger.txt"]
+permissions:
+  contents: write
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot iOS libs
+        run: |
+          curl -sSL -o tpl.tpz https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+          unzip -q -j tpl.tpz templates/ios.zip -d .
+          unzip -q ios.zip 'libgodot.ios.debug.xcframework/*' 'MoltenVK.xcframework/*' -d iosz
+          cp -R iosz/libgodot.ios.debug.xcframework ios_build/BirdieBombs.xcframework
+          cp -R iosz/MoltenVK.xcframework ios_build/MoltenVK.xcframework
+      - name: Build for simulator
+        run: |
+          mkdir -p out
+          cd ios_build
+          set -o pipefail
+          xcodebuild -project BirdieBombs.xcodeproj -scheme BirdieBombs -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ../dd \
+            CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build 2>&1 | tee ../out/build.log | tail -40
+      - name: Run in simulator
+        run: |
+          APP=$(find dd/Build/Products -name "*.app" -maxdepth 3 | head -1)
+          echo "APP=$APP"
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 16') or x['name'].startswith('iPhone 17')))")
+          xcrun simctl list devices available | grep -i iphone | head -5 > out/devices.txt
+          xcrun simctl boot $DEV
+          xcrun simctl bootstatus $DEV -b
+          xcrun simctl install $DEV "$APP"
+          xcrun simctl io $DEV recordVideo --codec=h264 out/oyun.mp4 & REC=$!
+          xcrun simctl launch --console-pty $DEV com.uugames.birdiebombs > out/console_normal.txt 2>&1 & L=$!
+          for t in 3 6 10 16 24; do sleep $((t - ${prev:-0})); prev=$t; xcrun simctl io $DEV screenshot out/normal_${t}s.png || true; done
+          kill $L 2>/dev/null || true
+          xcrun simctl terminate $DEV com.uugames.birdiebombs || true
+          sleep 2
+          xcrun simctl launch --console-pty $DEV com.uugames.birdiebombs ++ --autotest --level=3 > out/console_autotest.txt 2>&1 & L=$!
+          prev=0; for t in 4 8 14 20; do sleep $((t - prev)); prev=$t; xcrun simctl io $DEV screenshot out/autotest_${t}s.png || true; done
+          kill $L 2>/dev/null || true
+          kill -INT $REC; sleep 3
+          xcrun simctl terminate $DEV com.uugames.birdiebombs || true
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p out
+          git config user.name "ios-ci"; git config user.email "ci@users.noreply.github.com"
+          rm -rf ios_results; mkdir ios_results; cp -R out/. ios_results/
+          git add ios_results; git commit -m "results ${GITHUB_RUN_NUMBER}" || true
+          git push origin HEAD:ios-test
