@@ -1,0 +1,3 @@
+2026-12-13 18:38:02.269 BirdieBombs[5269:22184] Warning: Unable to create restoration in progress marker file
+2026-12-13 18:38:03.556 BirdieBombs[5269:22184] Setting up an OpenGL ES 3.0 context.
+com.uugames.birdiebombs: 5269
