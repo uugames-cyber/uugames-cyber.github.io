@@ -1,0 +1,14 @@
+name: probe
+on:
+  push:
+    branches: [ios-test]
+    paths: ["probe.txt"]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  mac:
+    runs-on: macos-latest
+    steps:
+      - run: sw_vers
