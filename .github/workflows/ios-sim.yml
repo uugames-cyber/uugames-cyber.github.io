@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   sim:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
           set -o pipefail
           xcodebuild -project BirdieBombs.xcodeproj -scheme BirdieBombs -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ../dd \
-            CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build 2>&1 | tee ../out/build.log | tail -40
+            CODE_SIGNING_ALLOWED=NO ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO build 2>&1 | tee ../out/build.log | tail -40
       - name: Run in simulator
         run: |
           APP=$(find dd/Build/Products -name "*.app" -maxdepth 3 | head -1)
