@@ -14,6 +14,11 @@
   "J_onemore": "Relatable: 'one round then sleep' -> 3 AM still playing, what time did you stop?",
   "K_rate10": "Rate each hit 1-10, sound on, comment your score",
   "L_guesslevel": "Guess the level -> calm start, escalation, answer: Level 50 boss",
-  "M_tagfriend": "Tag the friend who'd be this pigeon (share/tag bait)"
+  "M_tagfriend": "Tag the friend who'd be this pigeon (share/tag bait)",
+  "N_dontblink": "Don't blink: count the hits, comment how many you counted",
+  "O_mondayfriday": "Relatable: me on Monday (calm, day) vs me by Friday (storm chaos), what day are you on?",
+  "P_dayornight": "Day pigeon or night pigeon? Pick one in the comments (day city vs night storms/lasers)",
+  "Q_whatschasing": "Open loop: what's chasing this pigeon? -> robo eye reveal -> would you survive?",
+  "R_calmbirdgame": "Mom: is that a calm bird game? Me: yes -> boss chaos, send this to your mom"
  }
 }
