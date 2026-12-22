@@ -24,6 +24,11 @@
   "T_whichpigeon": "Which pigeon are you? 1 careful / 2 sniper / 3 pure chaos, comment your number",
   "U_pigeoncv": "Pigeon job interview: any skills? perfect aim, night shifts, handles the boss -> hired or not?",
   "V_explainbadly": "Explaining this game badly: you're a pigeon, you splat people, then a giant machine shows up -> explain it worse",
-  "W_needshelp": "Stop scrolling, this pigeon needs you: robo eye hunting it, boss next -> comment 'I'm in'"
+  "W_needshelp": "Stop scrolling, this pigeon needs you: robo eye hunting it, boss next -> comment 'I'm in'",
+  "X_breakingnews": "Breaking news: pigeons are fighting back -> city under attack -> update: giant machine showed up, whose side are you on?",
+  "Y_dumbbird": "They said pigeons are dumb -> then explain this aim / and this (robo eye) -> still think they're dumb?",
+  "Z_mainchar": "POV: the pigeon is the main character now -> no more getting shooed -> fights giant machines, main character energy yes/no?",
+  "AA_threewords": "Describe this game in 3 words (watch first): day = chaos, night = even more chaos -> 3 words, go",
+  "AB_sendbreak": "Send this to someone who needs a break: a few seconds of pigeon chaos, boss fight included, tag them, you're welcome"
  }
 }
