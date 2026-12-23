@@ -39,6 +39,15 @@ localized end card from `A_pov_<lang>.mp4` (2.8 s, "YOUR TURN! / PLAY FREE on Go
 - Write natural, native phrasing per language (not word-for-word). Arabic text is not uppercased.
 - Captions: follow the style of existing queue.json items for that language (hook line,
   "free on Google Play · link in bio" line, local hashtags; TikTok version is one line).
+- Hashtags (since 23 Dec 2026): Instagram allows at most 5 hashtags per post, so every caption
+  ends with exactly these 5 fixed tags (no #fyp/#viral/#reels/#explore spam on Instagram):
+  - tr Instagram: `#birdiebombs #mobiloyun #androidoyun #oyunönerisi #komikvideolar`
+  - tr TikTok:    `#birdiebombs #mobiloyun #oyunönerisi #komik #keşfet`
+  - en Instagram: `#birdiebombs #mobilegames #androidgames #gamerecommendation #funnygames`
+  - en TikTok:    `#birdiebombs #mobilegames #gamerecommendation #funny #fyp`
+  - other languages: max 5 tags too (#birdiebombs + 4 niche local game/humor tags).
+- Posting (since 23 Dec 2026): Instagram posts only tr + en (one each per day), TikTok only tr
+  (one per day). Other languages are still rendered but not scheduled.
 - Pick ideas not listed in `tools/concepts_used.json`, and add the new ones there.
 
 ## Turkish (tr)
