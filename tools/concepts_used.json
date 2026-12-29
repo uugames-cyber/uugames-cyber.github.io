@@ -34,6 +34,11 @@
   "AD_groupchat": "Drop this in the group chat: everyone plays one round, lowest score buys coffee/tea -> who's paying? tag them",
   "AE_dontdownload": "Reverse psychology: don't download this game... unless you love chaos / giant boss fights -> OK fine, you can",
   "AF_redflag": "Red flag or green flag? pigeon with perfect aim: splats the whole city (red) / fights giant machines (green) -> comment",
-  "AG_lowbattery": "Phone at 1%: normal people find a charger / me: finish the boss fight first -> what would you do?"
+  "AG_lowbattery": "Phone at 1%: normal people find a charger / me: finish the boss fight first -> what would you do?",
+  "AH_wouldyourather": "Would you rather: A) splat the whole city or B) take down the giant machine -> or why not both? comment A or B",
+  "AI_startedgoing": "How it started (calm little flight) vs how it's going (splat splat, storm, giant boss) -> how's your day going?",
+  "AJ_tellmewithout": "Tell me you're a pigeon without telling me: perfect aim, zero regrets, dodging robot lasers -> your turn, comment yours",
+  "AK_pastlife": "This found you for a reason: you were a pigeon in a past life -> proof: perfect aim, loves night chaos -> comment 'it's me'",
+  "AL_cityreview": "A pigeon reviews the city: pedestrians 10/10, robot eye 0/10 very rude, giant machine too loud 2/10 -> your rating?"
  }
 }
